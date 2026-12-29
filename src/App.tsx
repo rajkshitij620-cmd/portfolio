@@ -21,11 +21,13 @@ const decor = {
   group: 'https://shrug-person-78902957.figma.site/_components/v2/ebb2b8f25d8e24d5f0a5ca8af4c950de81aa2fd7/Group_134-1.2e04f3ce.png',
 }
 
-const projects = [
-  { name: 'Nextlevel Studio', type: 'Client', images: [
-    'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055344_5eff02e0-87a5-41ce-b64f-eb08da8f33db.png&w=1280&q=85',
-    'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055431_11d841fd-8b41-46a5-82e4-b04f2407a7d8.png&w=1280&q=85',
-    'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055451_e317bf2d-28d4-48cc-86b0-6f72f25b6327.png&w=1280&q=85',
+type Project = { name: string; type: string; images: string[]; url?: string }
+
+const projects: Project[] = [
+  { name: 'TourMitra', type: 'Client', url: 'https://sih-2026-three-sigma.vercel.app', images: [
+    '/projects/tourmitra-tour-guide.jpg',
+    '/projects/tourmitra-explore.jpg',
+    '/projects/tourmitra-home.jpg',
   ] },
   { name: 'Aura Brand Identity', type: 'Personal', images: [
     'https://images.higgs.ai/?default=1&output=webp&url=https%3A%2F%2Fd8j0ntlcm91z4.cloudfront.net%2Fuser_38xzZboKViGWJOttwIXH07lWA1P%2Fhf_20260412_055654_911201c5-36d9-4bc6-bac7-331adfce159f.png&w=1280&q=85',
@@ -58,8 +60,8 @@ function ContactButton({ className = '' }: { className?: string }) {
   return <a className={`contact-button ${className}`} href="/contact">Contact Me</a>
 }
 
-function LiveProjectButton() {
-  return <a className="live-button" href="/contact">Live Project</a>
+function LiveProjectButton({ url }: { url?: string }) {
+  return <a className="live-button" href={url ?? '/contact'} target={url ? '_blank' : undefined} rel={url ? 'noreferrer' : undefined}>Live Project</a>
 }
 
 function Magnet({ children }: { children: ReactNode }) {
@@ -144,7 +146,7 @@ function ServicesSection() {
   </section>
 }
 
-function ProjectCard({ project, index }: { project: typeof projects[number]; index: number }) {
+function ProjectCard({ project, index }: { project: Project; index: number }) {
   const ref = useRef<HTMLElement>(null)
   const { scrollYProgress } = useScroll({ target: ref, offset: ['start end', 'start start'] })
   const scale = useTransform(scrollYProgress, [0, 1], [1, 1 - (projects.length - 1 - index) * 0.03])
@@ -153,7 +155,7 @@ function ProjectCard({ project, index }: { project: typeof projects[number]; ind
       <div className="project-header">
         <span className="project-number">{String(index + 1).padStart(2, '0')}</span>
         <div className="project-title"><span>{project.type}</span><h3>{project.name}</h3></div>
-        <LiveProjectButton />
+        <LiveProjectButton url={project.url} />
       </div>
       <div className="project-images">
         <div className="project-image-stack"><img src={project.images[0]} alt={`${project.name} project detail`} loading="lazy" /><img src={project.images[1]} alt={`${project.name} project detail`} loading="lazy" /></div>
