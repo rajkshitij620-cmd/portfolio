@@ -4,14 +4,15 @@ import Footer from './components/Footer'
 import ContactPage from './components/ContactPage'
 
 const marqueeImages = [
-  'hero-space-voyage-preview-eECLH3Yc', 'hero-codenest-preview-Cgppc2qV', 'hero-vex-ventures-preview-BczMFIiw',
-  'hero-stellar-ai-v2-preview-DjvxjG3C', 'hero-asme-preview-B_nGDnTP', 'hero-transform-data-preview-Cx5OU29N',
-  'hero-vitara-preview-Cjz2QYyU', 'hero-terra-preview-BFjrCr7T', 'hero-skyelite-preview-DHaZIgUv',
-  'hero-aethera-preview-DknSlcTa', 'hero-designpro-preview-D8c5_een', 'hero-stellar-ai-preview-D3HL6bw1',
-  'hero-xportfolio-preview-D4A8maiC', 'hero-orbit-web3-preview-BXt4OttD', 'hero-nexora-preview-cx5HmUgo',
-  'hero-evr-ventures-preview-DZxeVFEX', 'hero-planet-orbit-preview-DWAP8Z1P', 'hero-new-era-preview-CocuDUm9',
-  'hero-wealth-preview-B70idl_u', 'hero-luminex-preview-CxOP7ce6', 'hero-celestia-preview-0yO3jXO8',
-].map((name) => `https://motionsites.ai/assets/${name}.gif`)
+  '/marquee/ai-dashboard.jpg',
+  '/marquee/abstract-3d.jpg',
+  '/projects/tourmitra-home.jpg',
+  '/marquee/dev-platform.jpg',
+  '/marquee/fintech-ui.jpg',
+  '/projects/tourmitra-explore.jpg',
+  '/marquee/orbital-sphere.jpg',
+  '/projects/tourmitra-tour-guide.jpg',
+]
 
 const portrait = 'https://shrug-person-78902957.figma.site/_components/v2/d24c01ad3a56fc65e942a1f501eb73db42d7cf9a/Rectangle_40443.81459862.png'
 const decor = {
@@ -96,7 +97,7 @@ function MarqueeSection() {
     return () => window.removeEventListener('scroll', update)
   }, [])
   return <section ref={sectionRef} className="marquee-section" aria-label="Selected visual work">
-    {[marqueeImages.slice(0, 11), marqueeImages.slice(11)].map((row, rowIndex) => <div className="marquee-row" key={rowIndex}>
+    {[marqueeImages.slice(0, 4), marqueeImages.slice(4)].map((row, rowIndex) => <div className="marquee-row" key={rowIndex}>
       <div className="marquee-track" style={{ transform: `translateX(${rowIndex === 0 ? offset - 200 : -(offset - 200)}px)` }}>
         {[0, 1, 2].map((copy) => <div className="marquee-group" key={copy}>{row.map((src, index) => <img key={`${copy}-${index}`} src={src} alt="3D and digital design project preview" loading="lazy" />)}</div>)}
       </div>
